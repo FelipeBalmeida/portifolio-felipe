@@ -1,0 +1,211 @@
+/* --- Variáveis de Tema --- */
+:root {
+    --accent-color: #00f2ff;
+    --bg-overlay: rgba(10, 15, 25, 0.85);
+    --glass-bg: rgba(20, 25, 40, 0.95);
+    --text-color: #ffffff;
+}
+
+/* --- Reset e Configurações Globais --- */
+body, html { 
+    margin: 0; padding: 0; height: 100%; 
+    font-family: 'Segoe UI', Roboto, sans-serif; color: var(--text-color); 
+}
+
+/* --- Caricatura Flutuante (Pixel Art) --- */
+#pixel-char {
+    position: fixed; 
+    top: 30px; 
+    left: 5%; 
+    width: 150px; 
+    z-index: 9999;
+    image-rendering: pixelated;
+    animation: float 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 10px var(--accent-color));
+    cursor: pointer;
+    transition: left 0.8s ease-in-out, top 0.8s ease-in-out; 
+}
+
+/* Posição dinâmica ao lado do monitor expandido */
+#pixel-char.details-mode {
+    top: 35%;
+    left: calc(96% - (85vh * 0.75) - 170px); 
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
+}
+
+/* --- Fundo do Conteúdo Principal --- */
+body {
+    background-image: url('../images/fundo.png'); 
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: var(--bg-overlay);
+    z-index: -1;
+}
+
+/* --- Tela de Autenticação --- */
+#auth-screen {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-image: url('../images/Digital.png'); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 10000;
+    display: flex; justify-content: center; align-items: center;
+}
+
+#fingerprint-trigger {
+    cursor: pointer; width: 200px; height: 200px;
+    border-radius: 50%;
+    background: transparent;
+    transition: 0.3s;
+}
+
+#fingerprint-trigger:hover {
+    box-shadow: 0 0 40px var(--accent-color);
+    background: rgba(0, 242, 255, 0.1);
+}
+
+/* --- Efeitos Visuais (Laser e Implosão) --- */
+#laser-beam, #implosion-effect {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none;
+}
+#laser-beam { background: radial-gradient(circle, rgba(0, 242, 255, 0.5) 0%, transparent 70%); opacity: 0; z-index: 9999; }
+#implosion-effect { background: rgba(0, 242, 255, 0.2); opacity: 0; z-index: 9998; transform: scale(2); }
+
+.fire-laser { animation: laserEffect 0.3s ease-out; }
+.fire-implosion { animation: implodeEffect 0.5s ease-out; }
+
+@keyframes laserEffect { 0% { opacity: 0; transform: scale(0.5); } 50% { opacity: 1; } 100% { opacity: 0; transform: scale(2); } }
+@keyframes implodeEffect { 0% { opacity: 0; transform: scale(3); } 100% { opacity: 1; transform: scale(1); } }
+
+/* --- Layout da Interface --- */
+header { text-align: center; padding: 60px 20px 20px 20px; text-shadow: 0 0 10px var(--accent-color); }
+h1 { color: var(--accent-color); text-transform: uppercase; letter-spacing: 5px; margin: 0; }
+
+.container { 
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 30px; padding: 40px; max-width: 1200px; margin: 0 auto; 
+    transition: all 0.5s ease-in-out;
+}
+
+.container.minimized {
+    width: 45%; 
+    margin-left: 2%;
+    padding: 20px;
+}
+
+.section { 
+    background: var(--glass-bg); backdrop-filter: blur(5px); 
+    border: 2px solid var(--accent-color); padding: 25px; 
+    border-radius: 15px; transition: 0.4s; 
+}
+.section:hover { border-color: #ffffff; box-shadow: 0 0 20px rgba(0, 242, 255, 0.5); transform: translateY(-5px); }
+h2 { color: var(--accent-color); font-size: 1.4rem; border-bottom: 1px solid var(--accent-color); padding-bottom: 10px; }
+ul { list-style: none; padding: 0; }
+li { padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+li:last-child { border-bottom: none; }
+
+/* --- Botões Visuais --- */
+.tabs { text-align: center; margin-bottom: 20px; }
+.tabs button { 
+    background: rgba(0, 0, 0, 0.5); color: var(--accent-color); 
+    border: 2px solid var(--accent-color); padding: 12px 30px; margin: 0 10px; 
+    cursor: pointer; font-weight: bold; text-transform: uppercase; 
+    border-radius: 50px; transition: 0.3s; 
+}
+.tabs button:hover { background: var(--accent-color); color: #000; box-shadow: 0 0 15px var(--accent-color); }
+
+.volume-container { margin-top: 20px; display: flex; justify-content: center; align-items: center; gap: 15px; color: var(--accent-color); font-size: 0.8rem; font-weight: bold; }
+input[type=range] { -webkit-appearance: none; width: 150px; background: transparent; }
+input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 6px; background: rgba(255,255,255,0.2); border-radius: 3px; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; height: 18px; width: 18px; border-radius: 50%; background: var(--accent-color); margin-top: -6px; cursor: pointer; }
+
+/* --- Botão "Visualizar Mais" --- */
+.btn-view-more {
+    background: transparent; color: var(--accent-color);
+    border: 1px solid var(--accent-color); padding: 6px 15px; margin-top: 10px;
+    border-radius: 5px; cursor: pointer; font-weight: bold; transition: 0.3s; display: inline-block;
+}
+.btn-view-more:hover { background: var(--accent-color); color: #000; box-shadow: 0 0 10px var(--accent-color); }
+
+/* --- Painel Lateral (Monitor Redimensionado) --- */
+#project-details-panel {
+    position: fixed; 
+    top: 50%; 
+    right: 2%; 
+    transform: translateY(-50%);
+    /* Dimensões em viewport para garantir tamanho ampliado sem cortes */
+    height: 85vh; 
+    width: calc(85vh * 0.75); 
+    background-image: url('../images/monitor.png');
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 1000;
+    display: none; 
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translate(50px, -50%); }
+    to { opacity: 1; transform: translate(0, -50%); }
+}
+
+/* --- Tela Virtual (Dentro do Monitor) --- */
+#monitor-screen {
+    position: absolute;
+    top: 10%; left: 13.5%;
+    width: 73%; height: 39%;
+    overflow-y: auto;
+    color: var(--accent-color); 
+    padding: 15px;
+    box-sizing: border-box;
+    font-family: 'Courier New', Courier, monospace; 
+    text-shadow: 0 0 5px var(--accent-color);
+}
+
+#monitor-screen::-webkit-scrollbar { width: 8px; }
+#monitor-screen::-webkit-scrollbar-track { background: transparent; }
+#monitor-screen::-webkit-scrollbar-thumb { background: var(--accent-color); border-radius: 4px; }
+
+.monitor-header { display: flex; justify-content: flex-end; gap: 10px; margin-bottom: 15px; }
+
+.btn-action {
+    background: transparent; border: 1px solid var(--accent-color); color: var(--accent-color);
+    padding: 3px 10px; border-radius: 3px; cursor: pointer; font-weight: bold; font-size: 0.8rem; transition: 0.3s;
+}
+.btn-action:hover { background: var(--accent-color); color: #000; box-shadow: 0 0 10px var(--accent-color); }
+.btn-action.close-btn { color: #ff4c4c; border-color: #ff4c4c; }
+.btn-action.close-btn:hover { background: #ff4c4c; color: #000; box-shadow: 0 0 10px #ff4c4c; }
+
+#details-title { margin-top: 0; font-size: 1.3rem; border-bottom: 1px dashed var(--accent-color); padding-bottom: 5px; text-transform: uppercase; }
+#details-desc { font-size: 1rem; line-height: 1.5; margin-top: 10px; }
+
+/* --- Tela Cheia (Fullscreen Modal) --- */
+#fullscreen-modal {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(10, 15, 25, 0.98); /* Fundo opaco e imersivo */
+    z-index: 20000; display: none; flex-direction: column;
+    padding: 50px; box-sizing: border-box; overflow-y: auto;
+}
+
+.fs-header { display: flex; justify-content: flex-end; margin-bottom: 20px; max-width: 1000px; margin: 0 auto 20px auto; width: 100%; }
+
+.fs-content {
+    max-width: 1000px; margin: 0 auto; width: 100%;
+    color: var(--text-color);
+}
+.fs-content h1 { color: var(--accent-color); font-size: 2.5rem; border-bottom: 2px solid var(--accent-color); padding-bottom: 15px; }
+.fs-content p { font-size: 1.3rem; line-height: 1.8; margin-top: 25px; text-align: justify; }

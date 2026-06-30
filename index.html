@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio Futurista | Felipe Bezerra de Almeida</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div id="auth-screen">
+        <div id="fingerprint-trigger"></div>
+    </div>
+
+    <div id="main-content" style="display:none;">
+        <img id="pixel-char" src="images/pixelart1.png" alt="Caricatura">
+
+        <div id="laser-beam"></div>
+        <div id="implosion-effect"></div>
+
+        <header>
+            <h1>Felipe Bezerra de Almeida</h1>
+            <p>Engenharia de Software | Interface v1.0</p>
+            
+            <div class="volume-container">
+                <label for="volumeControl">VOLUME</label>
+                <input type="range" id="volumeControl" min="0" max="100" value="50">
+            </div>
+        </header>
+
+        <nav class="tabs">
+            <button onclick="showTab('projetos')">PROJETOS</button>
+            <button onclick="showTab('biblioteca')">BIBLIOTECA</button>
+            <button onclick="showTab('cursos')">CURSOS</button>
+        </nav>
+
+        <main id="content" class="container">
+            <section id="projetos" class="section tab-content" style="display:none;">
+                <h2>Projetos Desenvolvidos</h2>
+                <ul>
+                    <li>
+                        <strong>EcoVapor:</strong> Sistema de Gestão Metrológica e Emissão de Certificados.
+                        <br>
+                        <button class="btn-view-more" onclick="openProjectDetails('EcoVapor', 'Sistema desenvolvido em Python com interface PySide6. Responsável por automatizar a emissão de certificados de calibração industrial, gerando arquivos nos formatos DOCX e PDF com injeção dinâmica de dados, laudos e matrizes de imagens redimensionadas.')">Visualizar Mais</button>
+                    </li>
+                    <li>
+                        <strong>Projeto de Extensão - OVERLOAD:</strong> Desenvolvimento de robôs.
+                        <br>
+                        <button class="btn-view-more" onclick="openProjectDetails('OVERLOAD', 'Projeto, desenvolvimento e programação de robôs dedicados tanto a eventos competitivos quanto a exposições públicas. Membro ativo da equipe ArtBot.')">Visualizar Mais</button>
+                    </li>
+                    <li>
+                        <strong>Sistema de Controle (Grupo ELLP):</strong> Otimização de operações.
+                        <br>
+                        <button class="btn-view-more" onclick="openProjectDetails('Grupo ELLP', 'Desenvolvimento de um sistema abrangente para gerenciar voluntários, oficinas e termos de adesão do Grupo ELLP (projeto de extensão da UTFPR), otimizando diretamente a eficiência e a qualidade das operações.')">Visualizar Mais</button>
+                    </li>
+                    <li>
+                        <strong>RelogioAPP:</strong> Aplicação orientada a objetos.
+                        <br>
+                        <button class="btn-view-more" onclick="openProjectDetails('RelogioAPP', 'Aplicação implementada em Java, baseada no paradigma de orientação a objetos, com o objetivo de gerenciar registros detalhados de fornecedores, clientes e manipulação estruturada de dados.')">Visualizar Mais</button>
+                    </li>
+                </ul>
+            </section>
+
+            <section id="biblioteca" class="section tab-content" style="display:none;">
+                <h2>Competências & Idiomas</h2>
+                <ul>
+                    <li><strong>Frontend:</strong> HTML, CSS e JavaScript.</li>
+                    <li><strong>Backend:</strong> Node.js com integração MySQL.</li>
+                    <li><strong>Ferramentas:</strong> GitHub (Controle de versão e documentação).</li>
+                    <li><strong>Idiomas:</strong> Inglês técnico.</li>
+                </ul>
+            </section>
+
+            <section id="cursos" class="section tab-content" style="display:none;">
+                <h2>Formação Acadêmica</h2>
+                <ul>
+                    <li><strong>Bacharelado em Engenharia de Software</strong> - Universidade Tecnológica Federal do Paraná (UTFPR). Previsão de conclusão: 2027/1º semestre.</li>
+                    <li><strong>Eletricista de manutenção eletroeletrônica</strong> - SENAI (2016).</li>
+                </ul>
+            </section>
+        </main>
+
+        <div id="project-details-panel">
+            <div id="monitor-screen">
+                <div class="monitor-header">
+                    <button class="btn-action" onclick="openFullScreen()">[ ] TELA CHEIA</button>
+                    <button class="btn-action close-btn" onclick="closeProjectDetails()">[X]</button>
+                </div>
+                <h2 id="details-title">Título</h2>
+                <p id="details-desc">Descrição do projeto...</p>
+            </div>
+        </div>
+
+        <div id="fullscreen-modal">
+            <div class="fs-header">
+                <button class="btn-action close-btn" onclick="closeFullScreen()">[X] FECHAR</button>
+            </div>
+            <div class="fs-content">
+                <h1 id="fs-title">Título</h1>
+                <p id="fs-desc">Descrição do projeto...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
